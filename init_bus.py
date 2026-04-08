@@ -2,7 +2,8 @@
 """Initialise the botCLI SQLite message bus.
 
 Idempotent: running this against an existing bus.db is a no-op for the schema.
-Reads BUS_PATH from the environment, falling back to ~/botCLI/bus.db.
+Reads BUS_PATH from the environment, falling back to bus.db next to this file
+(so the script works regardless of where the repo is checked out).
 """
 
 import os
@@ -10,7 +11,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-DEFAULT_PATH = Path.home() / "botCLI" / "bus.db"
+DEFAULT_PATH = Path(__file__).resolve().parent / "bus.db"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS messages (

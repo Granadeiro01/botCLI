@@ -4,16 +4,16 @@ is_strict: true
 processes:
 
   bus-init:
-    command: "/Users/andregranadeiro/botCLI/.venv/bin/python /Users/andregranadeiro/botCLI/init_bus.py"
+    command: "/Users/andregranadeiro/Library/CloudStorage/OneDrive-IESEG/botCLI/.venv/bin/python /Users/andregranadeiro/Library/CloudStorage/OneDrive-IESEG/botCLI/init_bus.py"
     availability:
       restart: no
     namespace: core
     environment:
-      - "BUS_PATH=/Users/andregranadeiro/botCLI/bus.db"
+      - "BUS_PATH=/Users/andregranadeiro/Library/CloudStorage/OneDrive-IESEG/botCLI/bus.db"
 
   api-server:
-    command: "/Users/andregranadeiro/botCLI/.venv/bin/uvicorn api:app --host 0.0.0.0 --port 8000 --env-file /Users/andregranadeiro/botCLI/.env.local"
-    working_dir: "/Users/andregranadeiro/botCLI"
+    command: "/Users/andregranadeiro/Library/CloudStorage/OneDrive-IESEG/botCLI/.venv/bin/uvicorn api:app --host 0.0.0.0 --port 8000 --env-file /Users/andregranadeiro/Library/CloudStorage/OneDrive-IESEG/botCLI/.env.local"
+    working_dir: "/Users/andregranadeiro/Library/CloudStorage/OneDrive-IESEG/botCLI"
     availability:
       restart: always
       backoff_seconds: 3
@@ -21,4 +21,4 @@ processes:
     depends_on:
       bus-init:
         condition: process_completed_successfully
-    log_location: "/Users/andregranadeiro/botCLI/logs/api.log"
+    log_location: "/Users/andregranadeiro/Library/CloudStorage/OneDrive-IESEG/botCLI/logs/api.log"

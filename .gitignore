@@ -1,0 +1,29 @@
+# secrets
+.env.local
+frontend/.env.production
+frontend/.env.local
+
+# python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# data
+bus.db
+bus.db-wal
+bus.db-shm
+
+# logs
+logs/*
+!logs/.gitkeep
+
+# frontend build + deps
+frontend/dist/*
+!frontend/dist/index.html
+frontend/node_modules/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,21 @@
+# botCLI command registry.
+#
+# Schema (per bot):
+#   <bot_name>:
+#     description: "human description"
+#     posts_results: true | false
+#     accepts_triggers: true | false
+#     tags: [tag1, tag2]
+#     restart_policy: always | on_failure | no   # mirrored into process-compose.yaml availability
+#     commands:
+#       - trigger: /name
+#         native:  "shell command with {args} substitution"
+#         description: "what it does"
+#         usage: "/name <args>"
+#
+# bot_name MUST exactly match the process name in process-compose.yaml AND
+# the thread_id used when the bot writes its result to the bus.
+#
+# This file is intentionally empty in the Phase 1-3 scaffold. Real bots are
+# registered in Phase 4.
+{}
